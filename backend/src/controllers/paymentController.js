@@ -3,7 +3,8 @@ const {
     getUserPayments,
     getAllPayments,
     updatePaymentStatus,
-    deletePayment
+    deletePayment,
+    getPendingPaymentForCourse
 } = require("../models/paymentModel");
 
 const { getCourseById } = require("../models/courseModel");
@@ -35,6 +36,14 @@ const makePayment = async (req, res) => {
             return res.status(400).json({
                 success: false,
                 message: "Unsupported payment method."
+            });
+        }
+
+        const existingPending = await getPendingPaymentForCourse(userId, course_id);
+        if (existingPending) {
+            return res.status(409).json({
+                success: false,
+                message: "You already have a pending payment for this course. Please wait for admin approval."
             });
         }
 

@@ -24,6 +24,16 @@ const getPaymentById = async (id) => {
     return result.rows[0];
 };
 
+const getPendingPaymentForCourse = async (userId, courseId) => {
+    const result = await pool.query(
+        `SELECT * FROM payments
+         WHERE user_id = $1 AND course_id = $2 AND payment_status = 'Pending'
+         LIMIT 1`,
+        [userId, courseId]
+    );
+    return result.rows[0];
+};
+
 const getUserPayments = async (userId) => {
     const result = await pool.query(
         `SELECT p.*, c.title AS course_title
@@ -89,6 +99,7 @@ const deletePayment = async (id) => {
 module.exports = {
     createPayment,
     getPaymentById,
+    getPendingPaymentForCourse,
     getUserPayments,
     getAllPayments,
     updatePaymentStatus,
