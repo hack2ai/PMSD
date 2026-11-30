@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+ï»¿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import apiClient from "../services/apiClient";
 import "./BrowseCourses.css";
@@ -53,19 +53,19 @@ function BrowseCourses() {
         <main className="bc-page">
             <header className="bc-header">
                 <div>
-                    <span className="eyebrow">PMSD · COURSES</span>
+                    <span className="eyebrow">PMSD COURSES</span>
                     <h1>Browse Courses</h1>
                     <p>Explore available courses and enroll to start learning.</p>
                 </div>
                 <nav className="bc-nav">
-                    <Link to="/dashboard" className="bc-btn bc-btn-ghost">? Dashboard</Link>
-                    <Link to="/my-courses" className="bc-btn bc-btn-primary">My Courses ?</Link>
+                    <Link to="/dashboard" className="bc-btn bc-btn-ghost">Back to Dashboard</Link>
+                    <Link to="/my-courses" className="bc-btn bc-btn-primary">My Courses</Link>
                 </nav>
             </header>
             {error && <div className="bc-alert bc-alert-error">{error}</div>}
             {success && <div className="bc-alert bc-alert-success">{success}</div>}
             {loading ? (
-                <div className="bc-state">Loading courses…</div>
+                <div className="bc-state">Loading courses...</div>
             ) : !courses.length ? (
                 <div className="bc-state">No courses available yet.</div>
             ) : (
@@ -76,8 +76,8 @@ function BrowseCourses() {
                             <article className="bc-card" key={course.id}>
                                 <div className="bc-card-top">
                                     <div className="bc-card-badges">
-                                        <span className={`bc-badge bc-badge-${course.level || "beginner"}`}>{course.level || "Beginner"}</span>
-                                        <span className="bc-badge bc-badge-price">{course.price > 0 ? `?${course.price}` : "Free"}</span>
+                                        <span className={"bc-badge bc-badge-" + (course.level || "beginner")}>{course.level || "Beginner"}</span>
+                                        <span className="bc-badge bc-badge-price">{course.price > 0 ? "Rs " + course.price : "Free"}</span>
                                     </div>
                                     <h2>{course.title}</h2>
                                     <p className="bc-instructor">By {course.instructor}</p>
@@ -85,12 +85,12 @@ function BrowseCourses() {
                                     <p className="bc-desc">{course.description || "No description available."}</p>
                                 </div>
                                 <div className="bc-card-footer">
-                                    {course.duration && <span className="bc-duration">? {course.duration}</span>}
+                                    {course.duration && <span className="bc-duration">{course.duration}</span>}
                                     {enrolled ? (
-                                        <span className="bc-enrolled-badge">? Enrolled</span>
+                                        <span className="bc-enrolled-badge">Enrolled</span>
                                     ) : (
                                         <button className="bc-btn bc-btn-enroll" onClick={() => enroll(course.id)} disabled={enrolling === course.id}>
-                                            {enrolling === course.id ? "Enrolling…" : "Enroll now"}
+                                            {enrolling === course.id ? "Enrolling..." : "Enroll now"}
                                         </button>
                                     )}
                                 </div>
