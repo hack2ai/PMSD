@@ -26,7 +26,7 @@ const getPaymentById = async (id) => {
 
 const getUserPayments = async (userId) => {
     const result = await pool.query(
-        `SELECT p.*, c.title
+        `SELECT p.*, c.title AS course_title
          FROM payments p
          JOIN courses c ON p.course_id = c.id
          WHERE p.user_id = $1
@@ -38,7 +38,7 @@ const getUserPayments = async (userId) => {
 
 const getAllPayments = async () => {
     const result = await pool.query(
-        `SELECT p.*, u.full_name, u.email, c.title
+        `SELECT p.*, u.full_name, u.email, c.title AS course_title
          FROM payments p
          JOIN users u ON p.user_id = u.id
          JOIN courses c ON p.course_id = c.id
