@@ -1,0 +1,32 @@
+.bc-page{min-height:100vh;padding:40px;background:#f6f8fc;color:#172033}
+.bc-header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:28px;max-width:1280px;margin-left:auto;margin-right:auto}
+.bc-header h1{margin:8px 0 6px;font-size:clamp(24px,3vw,38px)}
+.bc-header p{margin:0;color:#667085}
+.bc-nav{display:flex;gap:12px;align-items:center;flex-shrink:0}
+.bc-alert{max-width:1280px;margin:0 auto 20px;padding:13px 18px;border-radius:10px;font-size:14px}
+.bc-alert-error{background:#fff0f0;color:#b42318;border:1px solid #f1b8b8}
+.bc-alert-success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.bc-state{max-width:1280px;margin:0 auto;padding:40px;text-align:center;background:#fff;border-radius:16px;border:1px solid #e6eaf0;color:#667085}
+.bc-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bc-card{background:#fff;border:1px solid #e6eaf0;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(16,24,40,.05);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.bc-card-top{display:flex;flex-direction:column;gap:8px}
+.bc-card-badges{display:flex;gap:8px;flex-wrap:wrap}
+.bc-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;text-transform:capitalize}
+.bc-badge-beginner{background:#f0fdf4;color:#166534}
+.bc-badge-intermediate{background:#fffbeb;color:#92400e}
+.bc-badge-advanced{background:#fff0f0;color:#b42318}
+.bc-badge-price{background:#f0f4ff;color:#3730a3}
+.bc-card h2{margin:0;font-size:18px;line-height:1.3}
+.bc-instructor{margin:0;font-size:13px;font-weight:600;color:#344054}
+.bc-category{margin:0;font-size:12px;color:#667085}
+.bc-desc{margin:0;font-size:13px;color:#667085;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bc-card-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid #f2f4f7}
+.bc-duration{font-size:12px;color:#667085}
+.bc-btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:9px;font:700 13px/1 inherit;border:0;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.bc-btn:disabled{opacity:.55;cursor:not-allowed}
+.bc-btn-primary{background:#172033;color:#fff}
+.bc-btn-ghost{background:transparent;color:#344054;border:1px solid #d0d5dd}
+.bc-btn-enroll{background:#172033;color:#fff}
+.bc-enrolled-badge{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:9px;background:#f0fdf4;color:#166534;font-size:13px;font-weight:700;border:1px solid #bbf7d0}
+@media(max-width:1000px){.bc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.bc-page{padding:20px 14px}.bc-header{flex-direction:column}.bc-nav{flex-direction:column;width:100%}.bc-grid{grid-template-columns:1fr}}
