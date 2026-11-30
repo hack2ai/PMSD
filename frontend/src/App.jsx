@@ -1,4 +1,4 @@
-﻿import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -12,6 +12,7 @@ import BrowseCourses from "./pages/BrowseCourses";
 import Profile from "./pages/Profile";
 import Payments from "./pages/Payments";
 import RoleGuard from "./auth/RoleGuard";
+import AdminPayments from "./pages/AdminPayments";
 
 function App() {
     return (
@@ -28,6 +29,7 @@ function App() {
                 <Route path="/lectures/:lectureId/sources" element={<RoleGuard allowedRoles={["admin", "instructor"]}><SourceManagement /></RoleGuard>} />
                 <Route path="/admin/security-audit" element={<SecurityAudit />} />
                 <Route path="/admin/courses" element={<RoleGuard allowedRoles={["admin"]}><CourseManagement /></RoleGuard>} />
+                <Route path="/admin/payments" element={<RoleGuard allowedRoles={["admin"]}><AdminPayments /></RoleGuard>} />
             </Routes>
         </BrowserRouter>
     );
