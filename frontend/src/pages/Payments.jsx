@@ -140,7 +140,7 @@ function Payments() {
                                     <td>Rs {p.amount}</td>
                                     <td>{String(p.payment_method).replace("_", " ")}</td>
                                     <td><span className={"pay-status " + statusColor(p.payment_status)}>{p.payment_status}</span></td>
-                                    <td>{new Date(p.created_at).toLocaleDateString()}</td>
+                                    <td>{new Date(p.paid_at).toLocaleDateString()}</td>
                                 </tr>
                             ))}
                         </tbody>
