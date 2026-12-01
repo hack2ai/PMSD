@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import apiClient from "../services/apiClient";
+import LogoutButton from "../components/LogoutButton";
 import "./Payments.css";
 
 function AdminPayments() {
@@ -71,6 +72,7 @@ function AdminPayments() {
                 </div>
                 <div className="pay-header-actions">
                     <Link to="/dashboard" className="pay-btn pay-btn-ghost">Back to Dashboard</Link>
+                    <LogoutButton className="pay-btn pay-btn-ghost" />
                 </div>
             </header>
 

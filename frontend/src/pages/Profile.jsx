@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import apiClient from "../services/apiClient";
+import LogoutButton from "../components/LogoutButton";
 import "./Profile.css";
 
 function Profile() {
@@ -53,6 +54,7 @@ function Profile() {
                     <p>Update your name and email address.</p>
                 </div>
                 <Link to="/dashboard" className="profile-btn profile-btn-ghost">Back to Dashboard</Link>
+                <LogoutButton className="profile-btn profile-btn-ghost" />
             </header>
 
             {error && <div className="profile-alert profile-alert-error">{error}</div>}

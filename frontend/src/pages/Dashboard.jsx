@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getMyCourses } from "../services/courseService";
+import LogoutButton from "../components/LogoutButton";
 import "./Dashboard.css";
 
 const getStoredUser = () => {
@@ -39,6 +40,7 @@ function Dashboard() {
                 <nav className="sd-nav">
                     <Link className="sd-nav-link" to="/my-courses">My Courses</Link>
                     <Link className="sd-nav-link sd-nav-primary" to="/my-courses">Continue learning →</Link>
+                    <LogoutButton className="sd-nav-link" />
                 </nav>
             </header>
 

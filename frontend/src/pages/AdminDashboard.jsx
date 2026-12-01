@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import RoleGuard from "../auth/RoleGuard";
 import { getAdminOverview } from "../services/adminDashboardService";
+import LogoutButton from "../components/LogoutButton";
 import "./AdminDashboard.css";
 
 const emptyOverview = {
@@ -70,6 +71,7 @@ function AdminDashboardContent() {
                 <button className="admin-refresh" onClick={loadOverview} disabled={loading}>
                     <FiRefreshCw className={loading ? "spin" : ""} /> Refresh
                 </button>
+                <LogoutButton className="admin-refresh" />
             </header>
 
             {error && <div className="admin-error">{error}</div>}

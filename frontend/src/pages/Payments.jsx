@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import apiClient from "../services/apiClient";
+import LogoutButton from "../components/LogoutButton";
 import "./Payments.css";
 
 const METHODS = ["CARD", "UPI", "NET_BANKING", "BANK_TRANSFER", "CASH", "OTHER"];
@@ -79,6 +80,7 @@ function Payments() {
                 </div>
                 <div className="pay-header-actions">
                     <Link to="/dashboard" className="pay-btn pay-btn-ghost">Back to Dashboard</Link>
+                    <LogoutButton className="pay-btn pay-btn-ghost" />
                     {courses.length > 0 && (
                         <button className="pay-btn pay-btn-primary" onClick={() => { setShowForm(true); setError(""); setSuccess(""); }}>
                             + New payment
