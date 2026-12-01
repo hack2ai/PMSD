@@ -132,6 +132,7 @@ function AdminDashboardContent() {
                         <FiAlertTriangle />
                     </div>
                     <Link className="admin-action" to="/my-courses">Open learning workspace</Link>
+                    <Link className="admin-action" to="/admin/payments">Manage payments</Link>
                 </article>
             </section>
         </main>
