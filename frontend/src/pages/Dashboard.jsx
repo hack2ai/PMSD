@@ -103,6 +103,11 @@ function Dashboard() {
                         <strong>My Courses</strong>
                         <span>Browse enrolled courses and modules</span>
                     </Link>
+                    <Link to="/payments" className="sd-link-card">
+                        <span className="sd-link-icon">💳</span>
+                        <strong>Payments</strong>
+                        <span>Submit and track course payments</span>
+                    </Link>
                     <Link to="/my-courses" className="sd-link-card">
                         <span className="sd-link-icon">🎓</span>
                         <strong>Certificates</strong>
